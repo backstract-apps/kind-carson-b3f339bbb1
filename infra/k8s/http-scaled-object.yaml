@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: kind-carson-b3f339bbb1-scaler
+  namespace: apps-release
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /ap-northeast-1-backstractelb-98c4c3-coll-683b0434343b4259a9ea5bdc8299d2dd/ # e.g. /infallible-naveen-... kind-carson-b3f339bbb1/
+  scaleTargetRef:
+    name: kind-carson-b3f339bbb1-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: kind-carson-b3f339bbb1-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 1800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
